@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Merse karte ho kya thoda boht pyaar?😭🥺</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(ellipse at center, #ff1a4f 0%, #8b0020 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Poppins', cursive, sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* ---- floating hearts background ---- */
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart-float {
+            position: absolute;
+            font-size: 1.8rem;
+            opacity: 0.35;
+            animation: floatUp linear infinite;
+            color: #ffb3c6;
+            text-shadow: 0 0 12px rgba(255, 20, 80, 0.7);
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0.4) rotate(0deg);
+                opacity: 0.1;
+            }
+            10% {
+                opacity: 0.5;
+            }
+            90% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.2) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* ---- main card ---- */
+        .card {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 240, 245, 0.15);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 60px 60px 60px 60px;
+            padding: 3.5rem 4rem 4rem;
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+            box-shadow:
+                0 30px 60px rgba(0, 0, 0, 0.5),
+                inset 0 0 80px rgba(255, 100, 150, 0.3);
+            border: 2px solid rgba(255, 200, 220, 0.4);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            box-shadow:
+                0 40px 80px rgba(0, 0, 0, 0.6),
+                inset 0 0 100px rgba(255, 100, 150, 0.4);
+        }
+
+        /* ---- question ---- */
+        .question {
+            font-size: 3.2rem;
+            font-weight: 800;
+            color: #fff0f5;
+            text-shadow:
+                0 0 30px rgba(255, 20, 80, 0.8),
+                0 4px 20px rgba(0, 0, 0, 0.3);
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .question::after {
+            content: '💖';
+            font-size: 2.6rem;
+            margin-left: 12px;
+            animation: pulse 1.2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.35);
+            }
+        }
+
+        .sub {
+            color: #ffd9e6;
+            font-size: 1.1rem;
+            letter-spacing: 4px;
+            font-weight: 300;
+            margin-bottom: 2.5rem;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+            opacity: 0.9;
+        }
+
+        /* ---- heart row decoration ---- */
+        .heart-row {
+            font-size: 1.8rem;
+            letter-spacing: 12px;
+            margin-bottom: 2rem;
+            color: #ffb0c3;
+            text-shadow: 0 0 20px rgba(255, 50, 100, 0.6);
+            animation: shimmer 2.5s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%,
+            100% {
+                opacity: 0.7;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+        }
+
+        /* ---- buttons ---- */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            position: relative;
+            margin-top: 1rem;
+        }
+
+        .btn {
+            padding: 1rem 2.8rem;
+            font-size: 1.8rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.25s ease;
+            letter-spacing: 2px;
+            position: relative;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            min-width: 140px;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #ff1a4f, #cc0033);
+            color: #fff;
+            border: 2px solid #ff99b3;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 0 40px rgba(255, 20, 80, 0.5);
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 70px rgba(255, 20, 80, 0.8);
+            background: linear-gradient(135deg, #ff3366, #e6004c);
+        }
+
+        .btn-yes:active {
+            transform: scale(0.96);
+        }
+
+        .btn-no {
+            background: linear-gradient(135deg, #444, #222);
+            color: #fff;
+            border: 2px solid #666;
+            cursor: default;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+            position: relative;
+            transition: 0.08s linear;
+            touch-action: none;
+        }
+
+        .btn-no:hover {
+            /* hover won't matter — it moves */
+        }
+
+        /* ---- celebration overlay ---- */
+        .celebration {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 999;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .celebration.show {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .celebration-box {
+            background: linear-gradient(145deg, #ff1a4f, #b3002d);
+            padding: 3rem 4.5rem;
+            border-radius: 80px;
+            text-align: center;
+            box-shadow: 0 0 100px rgba(255, 50, 100, 0.7);
+            border: 4px solid #ffb3c6;
+            max-width: 90%;
+        }
+
+        .celebration-box h2 {
+            font-size: 3.6rem;
+            color: #fff;
+            text-shadow: 0 0 40px rgba(255, 200, 220, 0.8);
+            margin-bottom: 0.5rem;
+        }
+
+        .celebration-box p {
+            font-size: 1.6rem;
+            color: #ffd9e6;
+            letter-spacing: 2px;
+        }
+
+        .celebration-hearts {
+            font-size: 3rem;
+            letter-spacing: 20px;
+            margin-top: 1rem;
+            animation: pulse 1s ease-in-out infinite;
+        }
+
+        /* ---- responsive ---- */
+        @media (max-width: 500px) {
+            .card {
+                padding: 2.2rem 1.5rem 2.8rem;
+                border-radius: 40px;
+            }
+            .question {
+                font-size: 2.2rem;
+            }
+            .question::after {
+                font-size: 1.8rem;
+            }
+            .btn {
+                font-size: 1.4rem;
+                padding: 0.8rem 1.8rem;
+                min-width: 100px;
+            }
+            .btn-group {
+                gap: 1.5rem;
+            }
+            .heart-row {
+                font-size: 1.2rem;
+                letter-spacing: 8px;
+            }
+            .celebration-box {
+                padding: 2rem 1.5rem;
+            }
+            .celebration-box h2 {
+                font-size: 2.4rem;
+            }
+        }
+
+        /* ---- extra sparkle ---- */
+        .sparkle {
+            position: absolute;
+            pointer-events: none;
+            font-size: 1.6rem;
+            animation: sparkleFade 0.9s ease forwards;
+            z-index: 100;
+        }
+
+        @keyframes sparkleFade {
+            0% {
+                transform: scale(0.3) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1.8) rotate(200deg) translateY(-60px);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== floating hearts background ===== -->
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <!-- ===== main card ===== -->
+    <div class="card">
+        <div class="heart-row">💗 💖 💕 💝 💗</div>
+
+        <div class="question">Merse karte ho kya thoda boht pyaar?</div>
+        <div class="sub">💘 sach btana please🙏🏼💘</div>
+
+        <div class="heart-row" style="margin-top:0.2rem; margin-bottom:1.8rem;">💞 💓 💗 💖 💕</div>
+
+        <div class="btn-group" id="btnGroup">
+            <button class="btn btn-yes" id="yesBtn">Yes 💕</button>
+            <button class="btn btn-no" id="noBtn">No 💔</button>
+        </div>
+
+        <div class="heart-row" style="margin-top:2rem; font-size:1.4rem; letter-spacing:8px;">
+            💘 💝 💖 💗 💓
+        </div>
+    </div>
+
+    <!-- ===== celebration overlay ===== -->
+    <div class="celebration" id="celebration">
+        <div class="celebration-box">
+            <h2>mujhe pata tha! 😭🤣💖</h2>
+            <p>I love you Moree! ❤️</p>
+            <div class="celebration-hearts">💕 💗 💖 💝 💘</div>
+            <p style="font-size:1.2rem; margin-top:1rem; opacity:0.9;">May humesha ke liye sirf 13 💞</p>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ---- floating hearts generator ----
+            const bg = document.getElementById('heartsBg');
+            const heartSymbols = ['💖', '💗', '💕', '💝', '💘', '❤️', '💓', '💞', '🩷', '♥️'];
+
+            for (let i = 0; i < 55; i++) {
+                const el = document.createElement('span');
+                el.className = 'heart-float';
+                el.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                el.style.left = (Math.random() * 100) + '%';
+                el.style.fontSize = (1.2 + Math.random() * 2.2) + 'rem';
+                el.style.animationDuration = (12 + Math.random() * 22) + 's';
+                el.style.animationDelay = (Math.random() * 18) + 's';
+                el.style.opacity = 0.2 + Math.random() * 0.3;
+                bg.appendChild(el);
+            }
+
+            // ---- elements ----
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+            const celebration = document.getElementById('celebration');
+            const btnGroup = document.getElementById('btnGroup');
+
+            let noBtnRect = noBtn.getBoundingClientRect();
+            let groupRect = btnGroup.getBoundingClientRect();
+
+            // ---- update rects on resize / scroll ----
+            function updateRects() {
+                noBtnRect = noBtn.getBoundingClientRect();
+                groupRect = btnGroup.getBoundingClientRect();
+            }
+            window.addEventListener('resize', updateRects);
+            window.addEventListener('scroll', updateRects);
+
+            // ---- move No button away ----
+            function moveNoButton(e) {
+                updateRects();
+
+                // Get pointer coordinates
+                let clientX, clientY;
+                if (e.touches) {
+                    clientX = e.touches[0].clientX;
+                    clientY = e.touches[0].clientY;
+                } else {
+                    clientX = e.clientX;
+                    clientY = e.clientY;
+                }
+
+                // Button center
+                const btnCx = noBtnRect.left + noBtnRect.width / 2;
+                const btnCy = noBtnRect.top + noBtnRect.height / 2;
+
+                // Distance from pointer to button center
+                const dx = clientX - btnCx;
+                const dy = clientY - btnCy;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+
+                // If pointer is close (within 200px), move away
+                if (dist < 200) {
+                    // Direction away from pointer
+                    let angle = Math.atan2(dy, dx);
+                    // Move opposite direction
+                    const moveDist = 180 + Math.random() * 120;
+
+                    let newX = noBtnRect.left - Math.cos(angle) * moveDist;
+                    let newY = noBtnRect.top - Math.sin(angle) * moveDist;
+
+                    // Clamp to viewport with some padding
+                    const pad = 20;
+                    const maxX = window.innerWidth - noBtnRect.width - pad;
+                    const maxY = window.innerHeight - noBtnRect.height - pad;
+
+                    newX = Math.max(pad, Math.min(maxX, newX));
+                    newY = Math.max(pad, Math.min(maxY, newY));
+
+                    // Also keep it inside the general area of the card (optional — but we want it to stay visible)
+                    // We'll just keep it within viewport, it's fun if it roams.
+
+                    noBtn.style.position = 'fixed';
+                    noBtn.style.left = newX + 'px';
+                    noBtn.style.top = newY + 'px';
+                    noBtn.style.zIndex = '9999';
+
+                    // Add a little spin for fun
+                    noBtn.style.transform = 'rotate(' + (Math.random() * 40 - 20) + 'deg)';
+
+                    // Spawn a sparkle at the old position for visual feedback
+                    spawnSparkle(clientX, clientY);
+
+                    // Update rects after move
+                    setTimeout(updateRects, 10);
+                }
+            }
+
+            // ---- sparkle effect ----
+            function spawnSparkle(x, y) {
+                const sparkle = document.createElement('span');
+                sparkle.className = 'sparkle';
+                sparkle.textContent = '✨';
+                sparkle.style.left = x + 'px';
+                sparkle.style.top = y + 'px';
+                sparkle.style.position = 'fixed';
+                sparkle.style.pointerEvents = 'none';
+                document.body.appendChild(sparkle);
+                setTimeout(() => sparkle.remove(), 1000);
+            }
+
+            // ---- event listeners for No button ----
+            // Mouse
+            noBtn.addEventListener('mouseenter', moveNoButton);
+            noBtn.addEventListener('mousemove', moveNoButton);
+
+            // Touch
+            noBtn.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                moveNoButton(e);
+            }, { passive: false });
+
+            noBtn.addEventListener('touchmove', function(e) {
+                e.preventDefault();
+                moveNoButton(e);
+            }, { passive: false });
+
+            // Also move on any pointer approaching (just in case)
+            document.addEventListener('mousemove', function(e) {
+                // Only if noBtn has position fixed (meaning it has been moved)
+                if (noBtn.style.position === 'fixed') {
+                    const rect = noBtn.getBoundingClientRect();
+                    const dx = e.clientX - (rect.left + rect.width / 2);
+                    const dy = e.clientY - (rect.top + rect.height / 2);
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 180) {
+                        moveNoButton(e);
+                    }
+                }
+            });
+
+            // ---- Yes button click ----
+            yesBtn.addEventListener('click', function() {
+                celebration.classList.add('show');
+                // Burst of hearts
+                for (let i = 0; i < 30; i++) {
+                    setTimeout(() => {
+                        const h = document.createElement('span');
+                        h.textContent = ['💖', '💗', '💕', '💝', '💘', '❤️', '💓', '💞'][Math.floor(Math
+                        .random() * 8)];
+                        h.style.position = 'fixed';
+                        h.style.left = (Math.random() * 100) + '%';
+                        h.style.top = (Math.random() * 100) + '%';
+                        h.style.fontSize = (1.5 + Math.random() * 3) + 'rem';
+                        h.style.pointerEvents = 'none';
+                        h.style.zIndex = '1000';
+                        h.style.animation = 'floatUp 2s ease forwards';
+                        h.style.opacity = '0.9';
+                        document.body.appendChild(h);
+                        setTimeout(() => h.remove(), 2200);
+                    }, i * 60);
+                }
+            });
+
+            // ---- close celebration on click outside? click on celebration itself closes ----
+            celebration.addEventListener('click', function() {
+                celebration.classList.remove('show');
+                // Reset No button position (optional — bring it back)
+                noBtn.style.position = '';
+                noBtn.style.left = '';
+                noBtn.style.top = '';
+                noBtn.style.transform = '';
+                noBtn.style.zIndex = '';
+                updateRects();
+            });
+
+            // ---- also reset no button if it ever goes out of view (safety) ----
+            setInterval(() => {
+                if (noBtn.style.position === 'fixed') {
+                    const r = noBtn.getBoundingClientRect();
+                    if (r.right < -50 || r.left > window.innerWidth + 50 ||
+                        r.bottom < -50 || r.top > window.innerHeight + 50) {
+                        noBtn.style.position = '';
+                        noBtn.style.left = '';
+                        noBtn.style.top = '';
+                        noBtn.style.transform = '';
+                        noBtn.style.zIndex = '';
+                        updateRects();
+                    }
+                }
+            }, 2000);
+
+            // ---- initial rects ----
+            setTimeout(updateRects, 100);
+
+            // ---- also move no button on page load to a random position near the card? no, keep original ----
+            // But we want it to be tricky from the start: give it a little nudge after 0.5s
+            setTimeout(() => {
+                // slightly offset it so it's not perfectly aligned
+                const r = noBtn.getBoundingClientRect();
+                if (r.left > 0 && r.top > 0) {
+                    // move it a bit to the right or left randomly
+                    const offset = (Math.random() > 0.5 ? 1 : -1) * (30 + Math.random() * 50);
+                    noBtn.style.position = 'fixed';
+                    noBtn.style.left = (r.left + offset) + 'px';
+                    noBtn.style.top = (r.top + (Math.random() * 30 - 15)) + 'px';
+                    noBtn.style.zIndex = '9999';
+                    setTimeout(updateRects, 50);
+                }
+            }, 400);
+
+        })();
+    </script>
+
+</body>
+</html>
